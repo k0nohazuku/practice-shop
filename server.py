@@ -7,7 +7,7 @@
 - 初期設定では 127.0.0.1（自分のパソコン）からしか接続できません。
 
 使い方:
-    python3 server.py              # http://127.0.0.1:8000/ で起動
+    python3 server.py              # http://127.0.0.1:48080/ で起動
     python3 server.py --port 9000  # ポートを変える
     python3 server.py --fixed      # 脆弱性を修正した状態で起動（修正後の挙動を確かめる）
 """
@@ -292,7 +292,7 @@ def make_server(host: str, port: int, fixed: bool = False) -> ThreadingHTTPServe
 def main(argv=None):
     ap = argparse.ArgumentParser(description="バグハント初心者向けの練習ショップ")
     ap.add_argument("--host", default="127.0.0.1", help="待ち受けるアドレス（初期値: 127.0.0.1）")
-    ap.add_argument("--port", type=int, default=8000, help="ポート番号（初期値: 8000）")
+    ap.add_argument("--port", type=int, default=48080, help="ポート番号（初期値: 48080）")
     ap.add_argument("--fixed", action="store_true", help="IDORを修正した状態で起動する")
     args = ap.parse_args(argv)
 
