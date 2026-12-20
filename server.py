@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """練習ショップ
 
-後輩用の練習ショップです。学習用に「わざと」IDOR（アクセス制御の不備）を入れています。
+バグハント初心者向けの練習ショップです。学習用に「わざと」IDOR（アクセス制御の不備）を入れています。
 
 - Python 3.9 以上の標準ライブラリだけで動きます（追加インストール不要）。
 - 初期設定では 127.0.0.1（自分のパソコン）からしか接続できません。
@@ -290,7 +290,7 @@ def make_server(host: str, port: int, fixed: bool = False) -> ThreadingHTTPServe
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="後輩用の練習ショップ")
+    ap = argparse.ArgumentParser(description="バグハント初心者向けの練習ショップ")
     ap.add_argument("--host", default="127.0.0.1", help="待ち受けるアドレス（初期値: 127.0.0.1）")
     ap.add_argument("--port", type=int, default=8000, help="ポート番号（初期値: 8000）")
     ap.add_argument("--fixed", action="store_true", help="IDORを修正した状態で起動する")
