@@ -76,6 +76,7 @@ class LabTest(unittest.TestCase):
         self.assertEqual(st, 200)
         self.assertEqual(json.loads(body)["user"], "tester_a")
         self.assertEqual(self.req("GET", "/api/orders/9999", cookie=ck)[0], 404)
+        self.assertEqual(self.req("GET", "/api/orders/abc", cookie=ck)[0], 404)
 
     def test_cross_account(self):
         ck = self.login("a")
