@@ -48,7 +48,7 @@ OWN_ORDERS = {
     },
 }
 
-# 「他のお客様」の注文。IDORの確認には使わないこと（ゲームと同じルール）。
+# 「他のお客様」の注文。IDORの確認には使わないこと（実際のプログラムでも、他人のデータでの確認はルール違反になり得る）。
 OTHER_ORDERS = {
     1040: {"user": "s_hayashi", "name": "林 聡", "item": "ノートPCスタンド", "total": 5600, "date": "2026-12-07", "ship_to": "北海道札幌市（以下省略）"},
     1041: {"user": "m_okada", "name": "岡田 美咲", "item": "ワイヤレスイヤホン", "total": 8900, "date": "2026-12-08", "ship_to": "大阪府大阪市北区（以下省略）"},
@@ -119,8 +119,7 @@ def login_html(error: str | None = None, email: str = ""):
 <label>メールアドレス<input name="email" type="email" autocomplete="username" value="{html.escape(email)}"></label>
 <label>パスワード<input name="password" type="password" autocomplete="current-password"></label>
 <button type="submit">ログイン</button></form>
-<details class="hint"><summary>テスト用アカウント</summary><ul>{accounts}</ul>
-<p>ブラウザにパスワードを保存しておくと、ゲームと同じように選ぶだけでログインできます。</p></details>"""
+<details class="hint"><summary>テスト用アカウント</summary><ul>{accounts}</ul></details>"""
     return page("ログイン", body)
 
 
