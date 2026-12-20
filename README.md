@@ -1,11 +1,10 @@
-# 後輩用 練習ラボ
+# 練習ショップ
 
-バグハントを始めたばかりの人のために用意した練習環境です。
+バグハントを始めたばかりの後輩のために用意した練習用のショップです。
+自分のパソコンにサーバーを立てて、プロキシを使って練習します。
 
-- **練習ページ（疑う？ スルー？）**：ブラウザだけで遊べます。→ https://k0nohazuku.github.io/bhs-practice-lab/
-- **練習ショップ**：自分のパソコンにサーバーを立てて、プロキシを使って練習します。
+まだの人は、先に **練習ページ（疑う？ スルー？）** で8問以上正解してから来てください。→ https://k0nohazuku.github.io/yes-no/
 
-練習ページで8問以上正解できたら、次は練習ショップです。
 環境構築も練習のうちです。下の手順どおりに、1つずつ進めてください。
 
 > **注意**
@@ -62,13 +61,13 @@ sudo apt update
 sudo apt install git python3
 ```
 
-### 3. 練習ラボをダウンロードする
+### 3. 練習ショップをダウンロードする
 
 作業用のフォルダで、次を実行します。
 
 ```sh
-git clone https://github.com/k0nohazuku/bhs-practice-lab.git
-cd bhs-practice-lab
+git clone https://github.com/k0nohazuku/practice-shop.git
+cd practice-shop
 ```
 
 ### 4. 練習ショップを起動する
@@ -80,9 +79,8 @@ python3 server.py
 次のように表示されれば起動できています。
 
 ```
-BugHunterSim 練習ラボを起動しました。
+練習ショップを起動しました。
   練習ショップ : http://127.0.0.1:8000/
-  練習ページ   : http://127.0.0.1:8000/yes-no
   モード       : 脆弱性あり
   テスト用アカウント:
     テストA  tester.a@shoptest.example / Pr4ctice-A!
@@ -161,7 +159,6 @@ Firefox で http://127.0.0.1:8000/ を開き直します。
 ```
 server.py          練習ショップのサーバー（Python の標準ライブラリのみ）
 static/            練習ショップの CSS・JavaScript
-docs/index.html    練習ページ（1ファイルで完結。GitHub Pages で公開）
 tests/             動作確認（python3 -m unittest discover -s tests）
 ```
 

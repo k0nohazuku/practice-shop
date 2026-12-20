@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""BugHunterSim 練習ラボ
+"""練習ショップ
 
-ゲーム「バグハンターシミュレーション」に出てくる「練習ページ（疑う？ スルー？）」と
-「練習ショップ」を、自分のパソコンで動かすためのサーバーです。
+後輩用の練習ショップです。学習用に「わざと」IDOR（アクセス制御の不備）を入れています。
 
 - Python 3.9 以上の標準ライブラリだけで動きます（追加インストール不要）。
-- 練習ショップには、学習用に「わざと」IDOR（アクセス制御の不備）が入っています。
 - 初期設定では 127.0.0.1（自分のパソコン）からしか接続できません。
 
 使い方:
@@ -29,7 +27,7 @@ from urllib.parse import parse_qs, urlsplit
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
-YESNO_PAGE = BASE_DIR / "docs" / "index.html"  # GitHub Pages でもそのまま公開できる単体のページ
+YESNO_URL = "https://k0nohazuku.github.io/yes-no/"  # 練習ページ（別リポジトリで公開）
 
 # ---------------------------------------------------------------------------
 # 練習データ（すべて架空のものです）
@@ -90,7 +88,7 @@ def page(title: str, body: str, account: str | None = None) -> str:
         nav.append('<a href="/logout">ログアウト</a>')
     else:
         nav.append('<a href="/login">ログイン</a>')
-    nav.append('<a class="yn" href="/yes-no">練習ページ</a>')
+    nav.append(f'<a class="yn" href="{YESNO_URL}">練習ページ</a>')
     return f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -98,7 +96,7 @@ def page(title: str, body: str, account: str | None = None) -> str:
 <link rel="stylesheet" href="/static/style.css"></head>
 <body><header class="bar"><a class="logo" href="/">練習ショップ</a><nav>{''.join(nav)}</nav></header>
 <main>{body}</main>
-<footer>BugHunterSim 練習ラボ ・ 学習用にわざと脆弱性を入れたサイトです。インターネットに公開しないでください。</footer>
+<footer>k0nohazuku の練習ショップ ・ 学習用にわざと脆弱性を入れたサイトです。インターネットに公開しないでください。</footer>
 </body></html>"""
 
 
@@ -207,8 +205,6 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/":
             return self.send(200, home_html(acc))
-        if path in ("/yes-no", "/yes-no/"):
-            return self.send(200, YESNO_PAGE.read_text(encoding="utf-8"))
         if path.startswith("/static/"):
             return self.static(path[len("/static/"):])
         if path == "/login":
@@ -294,7 +290,7 @@ def make_server(host: str, port: int, fixed: bool = False) -> ThreadingHTTPServe
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="BugHunterSim 練習ラボ（練習ページと練習ショップ）")
+    ap = argparse.ArgumentParser(description="後輩用の練習ショップ")
     ap.add_argument("--host", default="127.0.0.1", help="待ち受けるアドレス（初期値: 127.0.0.1）")
     ap.add_argument("--port", type=int, default=8000, help="ポート番号（初期値: 8000）")
     ap.add_argument("--fixed", action="store_true", help="IDORを修正した状態で起動する")
@@ -306,9 +302,8 @@ def main(argv=None):
 
     httpd = make_server(args.host, args.port, args.fixed)
     url = f"http://{args.host}:{args.port}/"
-    print("BugHunterSim 練習ラボを起動しました。")
+    print("練習ショップを起動しました。")
     print(f"  練習ショップ : {url}")
-    print(f"  練習ページ   : {url}yes-no")
     print(f"  モード       : {'修正済み（--fixed）' if args.fixed else '脆弱性あり'}")
     print("  テスト用アカウント:")
     for a in ACCOUNTS.values():

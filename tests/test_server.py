@@ -1,4 +1,4 @@
-"""練習ラボの動作確認（python3 -m unittest で実行）"""
+"""練習ショップの動作確認（python3 -m unittest で実行）"""
 
 import json
 import sys
@@ -53,15 +53,9 @@ class LabTest(unittest.TestCase):
         return h["Set-Cookie"].split(";")[0]
 
     def test_pages(self):
-        for path in ("/", "/login", "/yes-no", "/static/style.css", "/static/order.js"):
+        for path in ("/", "/login", "/static/style.css", "/static/order.js"):
             st, _, _ = self.req("GET", path)
             self.assertEqual(st, 200, path)
-
-    def test_yesno_has_ten_questions(self):
-        _, _, body = self.req("GET", "/yes-no")
-        start = body.index("const Q = ") + len("const Q = ")
-        q, _ = json.JSONDecoder().raw_decode(body[start:])
-        self.assertEqual(len(q), 10)
 
     def test_static_traversal_blocked(self):
         st, _, _ = self.req("GET", "/static/../server.py")
